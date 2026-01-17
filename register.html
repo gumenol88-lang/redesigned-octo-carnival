@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>CYLA MODZ - Register</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  background: radial-gradient(circle at top, #020617, #000);
+  color: #e5e7eb;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 40px;
+}
+.box {
+  max-width: 380px;
+  margin: auto;
+  background: #020617;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 0 25px #22c55e55, 0 0 60px #22c55e22;
+  border: 1px solid #22c55e33;
+}
+h2 { margin-bottom:4px; color:#22c55e; text-shadow:0 0 10px #22c55e; }
+p { margin-top:0; color:#94a3b8; }
+input {
+  width:100%;
+  padding:11px;
+  margin-top:12px;
+  border-radius:8px;
+  border:1px solid #22c55e55;
+  background:#020617;
+  color:#22c55e;
+  font-weight:bold;
+  text-align:center;
+  outline:none;
+}
+button {
+  margin-top:15px;
+  padding:12px;
+  width:100%;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 0 15px #22c55e99;
+}
+button:hover { transform:scale(1.03); box-shadow:0 0 25px #22c55eff; }
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>⚡ CYLA MODZ</h2>
+<p>Buat akun baru</p>
+<input type="text" id="newUser" placeholder="Username">
+<input type="password" id="newPass" placeholder="Password">
+<button onclick="register()">Daftar</button>
+</div>
+
+<script>
+function register() {
+    const u = document.getElementById("newUser").value;
+    const p = document.getElementById("newPass").value;
+
+    if(!u || !p) { alert("Isi username dan password!"); return; }
+
+    let users = JSON.parse(localStorage.getItem("users") || "{}");
+    if(users[u]) { alert("Username sudah ada!"); return; }
+
+    users[u] = p;
+    localStorage.setItem("users", JSON.stringify(users));
+    alert("Akun berhasil dibuat!");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
